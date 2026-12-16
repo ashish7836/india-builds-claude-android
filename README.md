@@ -25,8 +25,10 @@ india-builds-claude-android/
 ├── gradle.properties              org.gradle.jvmargs=-Xmx2g, android.useAndroidX=true
 ├── gradle/wrapper/
 │   └── gradle-wrapper.properties  pins Gradle 8.7 (wrapper JAR/scripts not committed)
-├── apk/
-│   └── IndiaBuildsAtlas-v5-debug-1.0.apk
+├── apk/                           built debug APKs, one per build (see §9)
+│   ├── IndiaBuildsAtlas-v5-debug-1.0.apk
+│   ├── IndiaBuildsAtlas-debug-1.0-v2pkg.apk
+│   └── IndiaBuilds-debug-2.0.0.apk
 └── app/
     ├── build.gradle.kts           module config: SDK levels, Compose, dependencies
     ├── proguard-rules.pro         keeps com.indiabuilds.atlas.** in release builds
@@ -204,15 +206,31 @@ Kotlin 1.9.24 and Gradle 8.7 reproduces it byte-for-byte (MD5 `f214a1f3613b10901
 
 ---
 
-## 9. Package IDs used across builds
+## 9. APKs in `apk/` and their package IDs
 
-| Build | Package ID |
+| File | Package ID | Version | Size |
+|---|---|---|---|
+| `IndiaBuildsAtlas-v5-debug-1.0.apk` | `com.indiabuilds.atlas.v5` | 1.0-v5 | 8.3 MB |
+| `IndiaBuildsAtlas-debug-1.0-v2pkg.apk` | `com.indiabuilds.atlas.v2` | 1.0-v2 | 8.4 MB |
+| `IndiaBuilds-debug-2.0.0.apk` | `com.indiabuilds.atlas.debug` | 2.0.0-debug | 17.5 MB |
+
+All three are debug-signed with the same key. Each distinct ID installs as a separate app with its
+own data, so they can sit side by side on one phone.
+
+- **`…v5`** — the build that matches the source in this repository (see §8). Use this one.
+- **`…v2`** — an earlier build of the same app, packaged under `com.indiabuilds.atlas.v2` to install
+alongside a copy that could not be updated.
+- **`…atlas.debug`** — a **different app**: the earlier India Builds Atlas version that used the
+osmdroid map library instead of the native Canvas map (minSdk 24, targetSdk 35, 17.5 MB). Its source
+is not in this repository.
+
+MD5 checksums, if you want to verify a download:
+
+| File | MD5 |
 |---|---|
-| This repository (`apk/`) | `com.indiabuilds.atlas.v5` |
-| Earlier side-by-side build | `com.indiabuilds.atlas.v2` |
-| Original project ID (unmodified) | `com.indiabuilds.atlas` |
-
-Each distinct ID installs as a separate app with its own data.
+| `IndiaBuildsAtlas-v5-debug-1.0.apk` | `f214a1f3613b10901afb31f2f8e19d1c` |
+| `IndiaBuildsAtlas-debug-1.0-v2pkg.apk` | `7e772a5df3e53912e7129e74b5fa4da4` |
+| `IndiaBuilds-debug-2.0.0.apk` | `1f206ceee9c46f45b71d11ccb4844db4` |
 
 ---
 
