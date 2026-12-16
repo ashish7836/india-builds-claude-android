@@ -6,11 +6,11 @@ android {
     namespace = "com.indiabuilds.atlas"
     compileSdk = 34
     defaultConfig {
-        applicationId = "com.indiabuilds.atlas"
+        applicationId = "com.indiabuilds.atlas.v5"
         minSdk = 26
         targetSdk = 34
         versionCode = 1
-        versionName = "1.0"
+        versionName = "1.0-v5"
     }
     buildTypes {
         release {
